@@ -47,26 +47,12 @@ def carmeuse():
            "?onlyData=true&expand=requisitionList.secondaryLocations"
            "&finder=findReqs;siteNumber=CX,limit=200,sortBy=POSTING_DATES_DESC")
     liste = get(api).json()["items"][0]["requisitionList"]
+    pays = sorted({str(j.get("PrimaryLocationCountry")) for j in liste})
+    print(f"       Carmeuse : {len(liste)} offre(s) au total, pays : {pays}")
     return [offre(j["Id"], f'{j["Title"]} ({j.get("PrimaryLocation", "?")})',
                   f'{base}/hcmUI/CandidateExperience/en/sites/CX/job/{j["Id"]}')
             for j in liste
             if not CARMEUSE_PAYS or j.get("PrimaryLocationCountry") == CARMEUSE_PAYS]
-
-def lhoist():
-    hote = "https://lhoist.wd3.myworkdayjobs.com"
-    res, debut = [], 0
-    while True:
-        r = http.post(hote + "/wday/cxs/lhoist/Careers/jobs", timeout=30, json={
-            "appliedFacets": {"locations": ["ede9413b8618105b52431b989429d6bc"]},
-            "limit": 20, "offset": debut, "searchText": ""})
-        r.raise_for_status()
-        page = r.json()["jobPostings"]
-        res += [offre(j["externalPath"].rsplit("_", 1)[-1], j["title"],
-                      hote + "/fr-FR/Careers" + j["externalPath"])
-                for j in page if j.get("externalPath")]
-        debut += 20
-        if len(page) < 20 or debut >= 500:
-            return res
 
 def holcim():
     url = "https://jobs.holcim.be/jobs?region=Wallonie"
@@ -100,19 +86,8 @@ def exploroc():
         res[lien] = offre(lien, titre, lien)
     return list(res.values())
 
-def legros():
-    # Surveillance globale : toute modification du texte de la page donne une alerte
-    url = "https://www.legrosdemolition.be/offre-demploi"
-    s = soupe(url)
-    for balise in s(["script", "style", "noscript", "nav", "header", "footer", "form"]):
-        balise.decompose()
-    texte = " ".join((s.find("main") or s.body or s).get_text(" ").split())
-    if len(texte) < 50:
-        raise ValueError("page vide (contenu probablement chargé en JavaScript)")
-    return [offre(empreinte(texte), "La page des offres a changé", url)]
-
-SOURCES = {"Swalmec": swalmec, "Carmeuse": carmeuse, "Lhoist": lhoist, "Holcim": holcim,
-           "Heidelberg": heidelberg, "Exploroc": exploroc, "Legros": legros}
+SOURCES = {"Swalmec": swalmec, "Carmeuse": carmeuse, "Holcim": holcim,
+           "Heidelberg": heidelberg, "Exploroc": exploroc}
 
 def notifier(titre, message, url):
     if TOPIC:
