@@ -1,0 +1,42 @@
+{
+ "vues": {
+  "Swalmec": [
+   "7768f1d97b04560a",
+   "c4250e048529429d"
+  ],
+  "Carmeuse": [],
+  "Holcim": [
+   "7929221",
+   "7929367",
+   "8397326",
+   "8536262",
+   "8607175",
+   "8794049"
+  ],
+  "Heidelberg": [
+   "2017687",
+   "202195",
+   "2517449",
+   "2759482",
+   "2777844",
+   "2847937"
+  ],
+  "Exploroc": [
+   "https://exploroc.com/offres/assistante-rh-et-comptable-h-f/",
+   "https://exploroc.com/offres/conducteur-de-travaux-forage-minage-h-f/",
+   "https://exploroc.com/offres/foreur-conducteur-dengin-caen/",
+   "https://exploroc.com/offres/foreur-conducteur-dengins-h-f/",
+   "https://exploroc.com/offres/foreur-conducteur-engins-h-f/"
+  ]
+ },
+ "erreurs": {
+  "Swalmec": 0,
+  "Carmeuse": 0,
+  "Lhoist": 1,
+  "Holcim": 0,
+  "Heidelberg": 0,
+  "Exploroc": 0,
+  "Legros": 1
+ },
+ "articles": []
+}
