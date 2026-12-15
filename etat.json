@@ -4,7 +4,9 @@
    "7768f1d97b04560a",
    "c4250e048529429d"
   ],
-  "Carmeuse": [],
+  "Carmeuse": [
+   "193787"
+  ],
   "Holcim": [
    "7929221",
    "7929367",
@@ -40,6 +42,12 @@
   "Legros": 2
  },
  "articles": [
+  {
+   "titre": "Carmeuse : Financial Controller (Ottignies-Louvain-la-Neuve, Brabant Wallon, Belgique)",
+   "url": "https://ekiz.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/193787",
+   "date": "Tue, 15 Dec 2026 10:59:57 GMT",
+   "guid": "Carmeuse-193787"
+  },
   {
    "titre": "Holcim : Bulliste Production · Cimenterie d'Obourg · Sur place",
    "url": "https://jobs.holcim.be/jobs/8866966-bulliste",
